@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chud EQ: an equalizer for everything your Mac plays</title>
+<meta name="description" content="Shape the sound of Spotify, YouTube, games and calls. Presets, 3D sound and a volume for every app. For macOS 14.4 and newer.">
+<meta property="og:title" content="Chud EQ">
+<meta property="og:description" content="An equalizer for everything your Mac plays.">
+<meta name="theme-color" content="#ff5533">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="top"><b>Chud EQ</b><a class="btn dark" href="ChudEQ.dmg" download>Download</a></header>
+
+<main>
+  <section class="hero">
+    <h1><i><span>Big face,</span></i> <i><span>big sound.</span></i></h1>
+    <div class="pitch">
+      <p>An equalizer for everything your Mac plays: Spotify, YouTube, games and calls.</p>
+      <a class="btn dark" href="ChudEQ.dmg" download>Download for Mac</a>
+      <small>macOS 14.4 or newer</small>
+    </div>
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Volume of the test song" aria-valuemin="0" aria-valuemax="100">
+      <svg class="chud" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#cfcbc0"/><circle cx="50" cy="50" r="35" fill="#f1eee6"/><g fill="#fff" stroke="#22221f" stroke-width="2"><ellipse cx="38" cy="46" rx="7" ry="8.5"/><ellipse cx="62" cy="46" rx="7" ry="8.5"/></g><circle cx="39" cy="47" r="3.2"/><circle cx="61" cy="47" r="3.2"/><path d="M39 62q11 10 22 0" fill="none" stroke="#22221f" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <canvas></canvas>
+    </div>
+    <div class="listen">
+      <p>Play the song, then turn the knob. Chud likes it loud.</p>
+      <button class="btn light" data-play="Play the test song" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 3l12 7-12 7z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play the test song</span></button>
+    </div>
+  </section>
+
+  <section class="hear">
+    <div class="inner">
+      <h2>Hear the difference</h2>
+      <p class="lead">Pick a preset while the song plays. The line shows what it does, from deep bass on the left to the highest highs on the right.</p>
+      <div class="names" role="group" aria-label="Presets"></div>
+      <svg class="curve" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path class="fill"/><path class="now" vector-effect="non-scaling-stroke"/></svg>
+      <div class="under"><button class="btn light" data-play="Play the test song" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 3l12 7-12 7z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play the test song</span></button>
+        <button class="btn line" id="before" aria-pressed="false">Without Chud EQ</button><p id="what" aria-live="polite">Deep at the bottom, bright at the top.</p></div>
+    </div>
+  </section>
+
+  <section class="app">
+    <h2>The app, right here</h2>
+    <p class="lead desk">This is the real window, playing the same song. Drag the dots, draw a line across, try the knobs. The Mac app does the same to everything you play.</p>
+    <p class="lead phone">Drag the dots or draw a line across. The solid bars are your sound, and the red shows what Chud added.</p>
+    <div class="window"><iframe class="desk" title="Chud EQ, running in this page" src="demo.html" loading="lazy" allow="autoplay"></iframe><img class="phone" src="sound.webp" alt="The Sound page of Chud EQ, with presets on the left and a curve over the spectrum" loading="lazy"></div>
+    <div class="tabs desk" role="group" aria-label="Show a page of the app"><button data-page="equalizer" aria-pressed="true">Sound</button><button data-page="space" aria-pressed="false">Space</button><button data-page="mixer" aria-pressed="false">Apps</button><button data-page="settings" aria-pressed="false">Settings</button></div>
+  </section>
+
+  <section class="panels">
+    <article class="panel cherry"><div><h2>Put the band somewhere</h2><p>With headphones on, the music can play in front of you, circle your head, or fill a church. AirPods Pro and Max can keep it in place while you turn.</p></div><img src="space.webp" alt="The Space page, with a sound travelling around a face seen from above" loading="lazy"></article>
+    <article class="panel midnight"><div><h2>Game down, call up</h2><p>Every app gets its own volume, and quiet ones go up to 150%. Send music to the speakers and the call to your headphones.</p></div><img src="apps.webp" alt="The Apps page, with a volume slider for each app" loading="lazy"></article>
+  </section>
+
+  <section class="setup">
+    <div>
+      <h2>Three steps</h2>
+      <ol>
+        <li><b>Drag it in.</b> Open the download and move Chud EQ to Applications.</li>
+        <li><b>Say yes once.</b> macOS asks about recording system audio. The app shows you where to allow it.</li>
+        <li><b>Play something.</b> Chud wakes up when there is sound.</li>
+      </ol>
+    </div>
+    <div class="answers">
+      <h3>Why does it ask to record?</h3>
+      <p>That is how macOS lets one app change the sound of another. Chud EQ changes the sound and plays it right away. It doesn’t save it or send it anywhere.</p>
+      <h3>How do I turn it off?</h3>
+      <p>Flip the switch in the app, or quit it. Your Mac then sounds the way it did before.</p>
+      <h3>Which Macs?</h3>
+      <p>Any Mac with macOS 14.4 or newer, Apple silicon or Intel.</p>
+    </div>
+  </section>
+</main>
+<footer><h2>Wake up Chud.</h2><a class="btn dark" href="ChudEQ.dmg" download>Download for Mac</a>
+  <svg viewBox="0 0 100 50" aria-hidden="true"><circle cx="50" cy="52" r="48" fill="#cfcbc0"/><circle cx="50" cy="52" r="41" fill="#f1eee6"/><g fill="none" stroke="#22221f" stroke-width="2.4" stroke-linecap="round"><path d="M28 38q7 6 14 0M58 38q7 6 14 0"/></g></svg></footer>
+<script type="module" src="page.js"></script>
+</body>
+</html>
