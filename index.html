@@ -22,7 +22,7 @@
   <section class="scene hero" data-ink="dark">
     <div class="behind"><h1><span>Wake up,</span> <span>you chuds.</span></h1></div>
     <div class="front">
-      <div class="pitch"><p class="ask">What are you doing with your life?</p><p>Chud EQ makes everything your Mac plays sound better: Spotify, YouTube, games and calls.</p><a class="btn glam" href="ChudEQ.dmg" download><i aria-hidden="true"></i><span>Download for Mac</span><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg></a><small>macOS 14.4 or newer</small></div>
+      <div class="pitch"><p class="ask">What are you doing with your life?</p><p><b>Now you can larp and pretend you know music.</b> Chud EQ is an equalizer for everything your Mac plays: Spotify, YouTube, games and calls.</p><a class="btn glam" href="ChudEQ.dmg" download><i aria-hidden="true"></i><span>Download for Mac</span><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg></a><small>macOS 14.4 or newer</small></div>
       <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Volume of the test song" aria-valuemin="0" aria-valuemax="100">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#2c2926"/><circle cx="50" cy="50" r="40" fill="#ffe7ba"/><g fill="#fff" stroke="#22221f" stroke-width="2.2"><ellipse cx="36" cy="45" rx="8" ry="10"/><ellipse cx="64" cy="45" rx="8" ry="10"/></g><circle cx="37" cy="46" r="3.8"/><circle cx="63" cy="46" r="3.8"/><path d="M37 64q13 11 26 0" fill="none" stroke="#22221f" stroke-width="3" stroke-linecap="round"/></svg></div>
       <div class="listen"><p>Play the song, turn the knob, then scroll. The sound changes as you go.</p><button class="btn light" data-play="Play the song" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 3l12 7-12 7z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play the song</span></button></div>
@@ -32,8 +32,16 @@
   <section class="scene presets" id="presets" aria-label="Four of the 48 presets">
     <div class="behind"><h2><span>Big</span> <span>Bass</span></h2><h2><span>Voices</span> <span>Forward</span></h2><h2><span>Sparkle</span></h2><h2><span>Phone</span> <span>Booth</span></h2></div>
     <div class="front">
-      <div class="say"><p id="what" aria-live="polite">You feel it before you hear it.</p>
-        <div class="row"><button class="btn light" data-play="Play the song" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 3l12 7-12 7z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play the song</span></button><button class="btn line" id="before" aria-pressed="false">Without Chud EQ</button></div><small>The app has 48 presets, and you can draw your own.</small></div>
+      <div class="say"><div aria-live="polite"><p id="what">You feel it before you hear it.</p><p class="quote" id="line">Say: “The low end is really sitting right.”</p></div>
+        <div class="row"><button class="btn light" data-play="Play the song" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 3l12 7-12 7z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play the song</span></button><button class="btn line" id="before" aria-pressed="false">Without Chud EQ</button></div><small>Four of the 48. You can draw your own too.</small></div>
+    </div>
+  </section>
+
+  <section class="scene wall" aria-label="All 48 presets">
+    <div class="front">
+      <div class="rows"></div>
+      <div class="pick"><h2 id="picked" aria-live="polite">All 48. Pick one.</h2><p id="about">Click a name and the song plays through it.</p><p class="quote" id="wallLine">Nod slowly while it plays.</p></div>
+      <button class="btn light" data-play="Play the song" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 3l12 7-12 7z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play the song</span></button>
     </div>
   </section>
 
@@ -57,9 +65,9 @@
     </div>
   </section>
 
-  <section class="scene setup solid" data-ink="dark">
+  <section class="scene setup solid" id="setup" data-ink="dark">
     <div class="front">
-      <h2>Three steps, then music</h2>
+      <h2>Music expert in three steps</h2>
       <ol>
         <li class="drag"><div class="pic" aria-hidden="true"><i class="slot"></i><svg class="folder" viewBox="0 0 120 96"><path d="M6 16a10 10 0 0110-10h28l12 12h48a10 10 0 0110 10v52a10 10 0 01-10 10H16A10 10 0 016 80z" fill="#1b1c18"/><path d="M6 36h108v44a10 10 0 01-10 10H16A10 10 0 016 80z" fill="#f1eee6"/><path d="M60 48l-15 29h7l3-6h10l3 6h7zm-2 17l2-5 2 5z" fill="#ff5533"/></svg><img src="icon.png" alt=""></div><b>Drag it in</b><p>Open the download and move Chud EQ to Applications.</p></li>
         <li class="yes"><div class="pic" aria-hidden="true"><div class="ask-row"><img src="icon.png" alt=""><span>Chud EQ</span><i></i></div><svg class="hand" viewBox="0 0 40 48"><path d="M12 4c3 0 5 2 5 5v11l14 4c4 1 6 4 5 8l-2 9c-1 4-4 6-8 6h-8c-3 0-5-1-7-4L3 31c-2-3 2-7 5-4l-1-18c0-3 2-5 5-5z" fill="#f1eee6" stroke="#1b1c18" stroke-width="3" stroke-linejoin="round"/></svg></div><b>Say yes once</b><p>macOS asks about recording system audio. The app shows you where to allow it.</p></li>
@@ -73,15 +81,17 @@
     <div>
       <details open><summary>Why does it ask to record?</summary><p>That is how macOS lets one app change the sound of another. Chud EQ changes the sound and plays it right away. It doesn’t save it or send it anywhere.</p></details>
       <details><summary>How do I turn it off?</summary><p>Flip the switch in the app, or quit it. Your Mac then sounds the way it did before.</p></details>
+      <details><summary>Do I need to know anything about music?</summary><p>No. Pick a preset, close your eyes and say “warm”. If you do know things, all ten bands are there to drag.</p></details>
       <details><summary>Which Macs?</summary><p>Any Mac with macOS 14.4 or newer, Apple silicon or Intel.</p></details>
     </div>
   </section>
 
   <section class="scene end" data-ink="dark">
     <div class="behind"><h2><span>Good. You’re up.</span></h2></div>
-    <div class="front"><a class="btn glam" href="ChudEQ.dmg" download><i aria-hidden="true"></i><span>Download for Mac</span><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg></a></div>
+    <div class="front"><p>Now go act like you know music.</p><a class="btn glam" href="ChudEQ.dmg" download><i aria-hidden="true"></i><span>Download for Mac</span><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0q1 9 10 10q-9 1-10 10q-1-9-10-10q9-1 10-10z"/></svg></a></div>
   </section>
 </main>
+<div class="note" role="status"></div>
 <script type="module" src="page.js"></script>
 </body>
 </html>
