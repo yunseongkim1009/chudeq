@@ -80,6 +80,10 @@ h1 i, h2 i { font-style: normal; display: inline-block; } h1 u, h2 u { text-deco
 .apps { display: grid; } .apps > div { display: grid; grid-template-columns: 1fr auto; align-items: end; align-content: center; } .apps b { font: 900 min(16svh, 9.2vw)/.9 Anybody; letter-spacing: -.015em; white-space: nowrap; transform-origin: 0 100%; } .apps output { font: 800 32px Anybody; padding-bottom: 6px; font-variant-numeric: tabular-nums; }
 .apps i { grid-column: 1 / -1; position: relative; height: 22px; margin-top: 10px; border-radius: 11px; background: #1b1c1826; } .apps i::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(22px + (100% - 22px) * var(--v)); border-radius: 11px; background: var(--dark); } .apps i::after { content: ''; position: absolute; top: -8px; left: calc((100% - 22px) * var(--v) - 8px); width: 38px; height: 38px; border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 7px var(--dark); }
 
+.ad { display: grid; justify-items: center; gap: 36px; padding: 96px var(--pad); background: rgb(27 28 24 / .998); --ink: var(--cream); } .ad h2 { font-size: clamp(38px, 5.4vw, 96px); font-stretch: 112%; line-height: 1; }
+.film { position: relative; width: min(100%, calc((100svh - 130px) * 16 / 9)); } .film video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 24px; background: var(--hot); } .film .start { position: absolute; left: 5%; bottom: 9%; } .film .start[hidden] { display: none; }
+.tall .film { width: min(100%, calc((100svh - 110px) * 9 / 16)); } .tall video { aspect-ratio: 9 / 16; } .tall .start { left: 50%; bottom: 5%; translate: -50% 0; } .tall .btn.start:is(:hover, :active) { translate: -50% 0; }
+
 .setup { height: 260vh; background: rgb(241 238 230 / .998); } .setup .front { display: grid; grid-template-rows: auto 1fr; gap: 4svh; padding: 84px var(--pad) 36px; }
 .setup h2, .faq h2 { font-size: clamp(38px, 5.4vw, 96px); font-stretch: 112%; line-height: 1; } .setup h2 { font-size: clamp(38px, 4.7vw, 84px); }
 ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; } li { display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(3.1em, auto); min-height: 0; --p: 1; }
@@ -104,6 +108,7 @@ summary::after { content: ''; flex: none; width: 24px; height: 24px; margin-left
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
   .desk { display: none; } .phone { display: block; }
   .hero .pitch { top: calc(96px + 24vw); bottom: auto; width: auto; right: var(--pad); } .hero .listen { left: var(--pad); right: auto; bottom: 26px; width: auto; } .hero .listen p { display: none; }
+  .btn.watch { background: var(--hot); }
   .knob { top: 75%; width: 66vw; height: 66vw; margin: -33vw; }
   .presets h2 { top: 25%; } .say { bottom: 28px; right: var(--pad); } .btn:not(.glam) { padding: 0 20px; } .glam { min-height: 66px; padding: 0 30px; font-size: 20px; }
   .rows { inset: 88px 0 auto; font-size: 44px; gap: 4px; } .pick { width: auto; right: var(--pad); bottom: 100px; } .wall .front > .btn { left: var(--pad); right: auto; bottom: 26px; }
